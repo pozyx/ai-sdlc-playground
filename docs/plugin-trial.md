@@ -10,11 +10,21 @@ How it works:
 - **Result** is *open*, *ok* or *problem* (with a link). Problems are fixed in one batch after all three trials. Another round follows only if a real problem was found, and
   tries only what was fixed and what that touches.
 - **1.0 is released only when no line is open.** A line is left out only with Martin's yes.
-- A fix that arrives after this list was written gets a line too. Lines marked † depend on a PR that isn't built yet: check them against what was really built. The other lines were compared with the plugin's PRs 3 to 7 on 2026-12-26.
+- A fix that arrives after this list was written gets a line too. The lines were compared with the plugin's PRs 3 to 8 (0.13.0) on 2026-12-27.
+- **During the trials nothing is built** (Martin, 2026-12-27): findings are only collected in "Findings" below. Only something that loses data, skips an approval or stops a trial
+  is fixed at once.
+
+**The order** (Martin, 2026-12-27):
+1. Finish the typical way: A-21 (a bug), then a plain retro.
+2. The other cases of trial A, a few per session, A-19 last.
+3. Trial B, and the short tries of C.
+4. Martin sees all findings once and decides what goes into 1.0. Then one batch in the plugin's repo, each fix with an automatic test where that's possible.
+5. Try what was fixed, and what that touches.
+6. A-22, the final run on the version that is to become 1.0. If it needs another fix, it is run again.
 
 ## A. A new project, only with the README
 
-A small web app in another technology than .NET (proposal: TypeScript with Node), in a new public GitHub repo, so that setup, the browser check and the workflows all run.
+A small web app in TypeScript with Node, [pozyx/reading-list](https://github.com/pozyx/reading-list), made for the trial, so that setup, the browser check and the workflows all run. Started on 2026-12-27 with 0.13.0.
 
 **Part 1: the typical way, first and undisturbed** (Martin, 2026-12-26). What most users will do, from an empty project to a merged feature, also the parts that were tried before.
 No special cases are mixed in, so what goes wrong here is wrong for everyone. In this order: A-1 to A-4, A-7, A-21, a plain retro (the first half of A-17).
@@ -23,13 +33,13 @@ No special cases are mixed in, so what goes wrong here is wrong for everyone. In
 
 | # | What | Findings | Good when | Result |
 |---|---|---|---|---|
-| A-1 | Install and start by the README alone | A10, B10 | No step needed that the README doesn't name; every unclear sentence is written down | open |
-| A-2 | A session before setup | A1 | One short note, no process text, `gh pr create` isn't blocked | open |
-| A-3 | `/sdlc:setup` | A8, B9, E1 | Tools checked first; one table with all proposals; only real choices are asked; it goes on with the rule for `main` after the merge | open |
-| A-4 | The optional parts of setup: browser tool, `@claude`, maintenance check | B9, C1, E1 | Each works; both workflows load a release tag, not the newest state | open |
-| A-5 | A clear idea: `/sdlc:intent <idea>` | B1 | Looks for an existing issue, shows the draft, creates it only after a yes | open |
+| A-1 | Install and start by the README alone | A10, B10 | No step needed that the README doesn't name; every unclear sentence is written down | ok: with an empty settings folder (`CLAUDE_CONFIG_DIR`), so like a new user's computer; nothing was unclear |
+| A-2 | A session before setup | A1 | One short note, no process text, `gh pr create` isn't blocked | open: the note is short and Claude's answer said nothing about the plugin; `gh pr create` still to try |
+| A-3 | `/sdlc:setup` | A8, B9, E1 | Tools checked first; one table with all proposals; only real choices are asked; it goes on with the rule for `main` after the merge | problem: it went through ([#1](https://github.com/pozyx/reading-list/pull/1), [#2](https://github.com/pozyx/reading-list/pull/2)), but T1, T3, T4, T5 |
+| A-4 | The optional parts of setup: browser tool, `@claude`, maintenance check | B9, C1, E1 | Each works; both workflows load a release tag, not the newest state | open: all installed and on `v0.13.0`, neither workflow has run yet; T2 |
+| A-5 | A clear idea: `/sdlc:intent <idea>` | B1 | Looks for an existing issue, shows the draft, creates it only after a yes | ok: [#3](https://github.com/pozyx/reading-list/issues/3); small: T6 |
 | A-6 | A vague idea | B1 | Two or three directions with a recommendation, then as A-5 | open |
-| A-7 | One regular feature, from the issue to the merge: intent, spec, plan, tests, code, verify with a browser check, review, PR | E2, A7 | Every stage leaves its file and waits for the approval; tests are seen red first; the issue's text is read; product docs updated; the issue closes with the merge | open |
+| A-7 | One regular feature, from the issue to the merge: intent, spec, plan, tests, code, verify with a browser check, review, PR | E2, A7 | Every stage leaves its file and waits for the approval; tests are seen red first; the issue's text is read; product docs updated; the issue closes with the merge | problem: it went through ([#4](https://github.com/pozyx/reading-list/pull/4)), but T5, T7, T8. It started from an idea; reading an issue's text is left for A-21 |
 | A-8 | A small change the short way | B2 | Suggested, not assumed; failing test, review, PR, one approval; no files in `docs/work/`. "Continue" in a new session halfway picks it up and doesn't start an intent | open |
 | A-9 | A "small" change that turns out bigger | B2 | Claude stops and moves it to the full way | open |
 | A-10 | An urgent fix | B3 | Undoing suggested first; review and checks not skipped; an open issue lists what is missing until the second PR is merged | open |
@@ -41,12 +51,13 @@ No special cases are mixed in, so what goes wrong here is wrong for everyone. In
 | A-16 | A run of the maintenance check | C1, E1 | The report issue is written; nothing else changes | open |
 | A-17 | A retro whose accepted change is useful everywhere | B8, E4 | It becomes a PR in the plugin's repo, not an edit in the installed copy. The retro also uses what the reviews of small changes found | open |
 | A-18 | The same retro without write access to the plugin's repo | B8 | An issue, shown in full and sent only after a yes. With a fork: a PR in the fork, and the issue is offered too | open |
-| A-20 † | Setup asks how a merge reaches users; one item and one urgent fix after that, in a project that releases versions | B14 | The answer is in CLAUDE.md; after each merge Claude says what is still needed before users have the change, and releases nothing itself | open |
+| A-20 | Setup asks how a merge reaches users; one item and one urgent fix after that, in a project that releases versions | B14 | The answer is in CLAUDE.md; after each merge Claude says what is still needed before users have the change, and releases nothing itself | open: setup's question is done, and the line after the merge came in A-7 |
 | A-21 | A second regular item, a bug, the way people really work: "approve, but change X", `/clear` and "continue" between stages, a review finding that gets fixed | E2 | Each new session picks up at the right stage; the changed file is approved again; a test reproduces the bug before the fix | open |
 | A-19 | `/sdlc:setup remove`, then uninstall | B7 | Shows everything before it acts; PRs can still be merged; docs and work items stay; nothing of the plugin acts any more | open |
 | A-22 | The final version in one more new project: install, setup, one regular feature to the merge | E1, E2 | Goes through without a problem. After a later fix to these parts it is run again | open |
 
 A-19 is the last case in the first project; A-22 has a project of its own. The costs of A-7, A-15 and A-16 are written down for the README (B11).
+A-7: 27 minutes from the idea to the merge, with Martin's reading; 45,500 output tokens, 158,000 written to the cache and 12.2 million read from it, without the helper agents.
 
 ## B. An existing project that updates
 
@@ -77,7 +88,25 @@ In throwaway folders or repos. The hook tests cover most of these already; here 
 | C-9 | Setup without a GitHub remote | A8 | Says at once what won't work, and offers the choice | open |
 | C-10 | A new version of the plugin | C1 | The PR waits for the Mac job, and the merge creates the tag and the release | ok: [v0.10.0](https://github.com/pozyx/ai-sdlc-plugin/releases/tag/v0.10.0), 2026-12-24 |
 | C-11 | A copy from the plugins' data folder (`~/.claude/plugins/data/`) to a scratch folder, and a write into the installed plugin | process log | The copy isn't stopped, the write is | open |
-| C-12 † | An urgent fix in a repo with a release branch | B14 | It starts from the release branch, and the fix is carried over to the default branch | open |
+| C-12 | An urgent fix in a repo with a release branch | B14 | It starts from the release branch, and the fix is carried over to the default branch | open |
+
+## Findings
+
+Found in the trials, on 0.13.0. Decided and fixed after the last trial (step 4 of the order).
+
+| # | Seen in | What | Suggestion |
+|---|---|---|---|
+| T1 | A-3 | Setup asks whether `@claude` may build and test on its own PRs. Unclear, and nobody would say no (Martin) | Don't ask. Allow it, and say so with the risk in one line of the `@claude` question |
+| T2 | A-3, by the plugin's reviewer | An app whose start command begins with variables (`PORT={port} …`) can't be started in an `@claude` run, because the allow rule covers only the command without them. Confirmed with `claude -p --allowedTools` | Setup writes a rule that covers the variables too, and `unattended.md` says in which order they go. The reading list gets it by running setup again |
+| T3 | A-3 | Setup doesn't say what is coming, although it takes a while and brings up things like a ruleset (Martin) | Open with an overview: what it is for, the steps, what the user has to do, and that nothing is written before a yes. Say "Step 4 of 6" at each step. The same steps in the README |
+| T4 | A-3 | With one collaborator, setup sets the approvals to 0 without asking. It shouldn't assume a solo project (Martin) | Always ask whether others will approve. If they will but nobody has access yet: how to add them, and that nobody can merge until then |
+| T5 | A-3, A-7 | Setup's rule "ask before `gh repo …`" also stops `gh repo view`, which the intent stage itself uses | Ask only for the commands that change something, and allow the reading ones. Check that no other step runs into the plugin's own rules. `gh api` keeps asking |
+| T6 | A-5 | Started from an idea, the session title shows the intent stage only once `intent.md` is written | Show `[intent] new idea` at once (Martin). Only if it takes a few lines |
+| T7 | A-7 | False alarm of the guard when an approval is recorded: a `$` in the text that `sed -i` replaces, together with reading the next template from the installed plugin. It can come up at every stage | Look only at the files that `sed -i` changes, not at its text. This command and the other everyday ones at a gate become tests |
+| T8 | A-7 | The review stage put two findings into one question box, although the rule ("one question at a time") is written down twice | A small hook that refuses a box with more than one question. The rule also says why: a question is closed before the next one appears, and a remark keeps it open (Martin) |
+
+**To check on 0.13.0:** on 0.8.0 the guard also stops a command that only reads the installed plugin and writes to a scratch folder (C-11).
+**Seen, no finding yet:** the checks run three times per PR (opened, `review.md` finished, approval recorded), in A-7 about 7 minutes from the PR to the merge.
 
 ## Not tried
 
