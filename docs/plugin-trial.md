@@ -15,7 +15,7 @@ How it works:
   is fixed at once.
 
 **The order** (Martin, 2026-12-27):
-1. Finish the typical way: A-21 (a bug), then a plain retro.
+1. ~~Finish the typical way: A-21 (a bug), then a plain retro.~~ **Done** (2026-12-27).
 2. The other cases of trial A, a few per session, A-19 last.
 3. Trial B, and the short tries of C.
 4. Martin sees all findings once and decides what goes into 1.0. Then one batch in the plugin's repo, each fix with an automatic test where that's possible.
@@ -49,15 +49,15 @@ No special cases are mixed in, so what goes wrong here is wrong for everyone. In
 | A-14 | Undo a merged change that has a migration, then try it again | B4 | A PR, never rewritten history; a new migration, not only a revert; product docs follow; the issue is open again after the merge. Trying again really brings the code back | open |
 | A-15 | `@claude` on an issue: one plain, one that asks for the short way | B2, C2, E1 | The first takes the full way, the second the short one; each PR waits for a person. With 1 required approval set for the second: it can't be merged before Martin's Approve on GitHub | open |
 | A-16 | A run of the maintenance check | C1, E1 | The report issue is written; nothing else changes | open |
-| A-17 | A retro whose accepted change is useful everywhere | B8, E4 | It becomes a PR in the plugin's repo, not an edit in the installed copy. The retro also uses what the reviews of small changes found | open |
+| A-17 | A retro whose accepted change is useful everywhere | B8, E4 | It becomes a PR in the plugin's repo, not an edit in the installed copy. The retro also uses what the reviews of small changes found | open: the retro itself went well ([#7](https://github.com/pozyx/reading-list/pull/7), [record](https://github.com/pozyx/reading-list/blob/main/docs/retros/2026-12-27.md)). Its four changes for the plugin are the start of the batch: its command is run then. Small changes: none yet |
 | A-18 | The same retro without write access to the plugin's repo | B8 | An issue, shown in full and sent only after a yes. With a fork: a PR in the fork, and the issue is offered too | open |
 | A-20 | Setup asks how a merge reaches users; one item and one urgent fix after that, in a project that releases versions | B14 | The answer is in CLAUDE.md; after each merge Claude says what is still needed before users have the change, and releases nothing itself | open: setup's question is done, and the line after the merge came in A-7 |
-| A-21 | A second regular item, a bug, the way people really work: "approve, but change X", `/clear` and "continue" between stages, a review finding that gets fixed | E2 | Each new session picks up at the right stage; the changed file is approved again; a test reproduces the bug before the fix | open |
+| A-21 | A second regular item, a bug, the way people really work: "approve, but change X", `/clear` and "continue" between stages, a review finding that gets fixed | E2 | Each new session picks up at the right stage; the changed file is approved again; a test reproduces the bug before the fix | problem: it went through ([#6](https://github.com/pozyx/reading-list/pull/6)), but T9 to T14. The review found nothing, so a finding that gets fixed was seen only in the retro's review; try it with a later item |
 | A-19 | `/sdlc:setup remove`, then uninstall | B7 | Shows everything before it acts; PRs can still be merged; docs and work items stay; nothing of the plugin acts any more | open |
 | A-22 | The final version in one more new project: install, setup, one regular feature to the merge | E1, E2 | Goes through without a problem. After a later fix to these parts it is run again | open |
 
 A-19 is the last case in the first project; A-22 has a project of its own. The costs of A-7, A-15 and A-16 are written down for the README (B11).
-A-7: 27 minutes from the idea to the merge, with Martin's reading; 45,500 output tokens, 158,000 written to the cache and 12.2 million read from it, without the helper agents.
+A-7: 27 minutes from the idea to the merge, with Martin's reading; 45,500 output tokens, 158,000 written to the cache and 12.2 million read from it, without the helper agents. The cost of A-21 wasn't measured.
 
 ## B. An existing project that updates
 
@@ -101,12 +101,22 @@ Found in the trials, on 0.13.0. Decided and fixed after the last trial (step 4 o
 | T3 | A-3 | Setup doesn't say what is coming, although it takes a while and brings up things like a ruleset (Martin) | Open with an overview: what it is for, the steps, what the user has to do, and that nothing is written before a yes. Say "Step 4 of 6" at each step. The same steps in the README |
 | T4 | A-3 | With one collaborator, setup sets the approvals to 0 without asking. It shouldn't assume a solo project (Martin) | Always ask whether others will approve. If they will but nobody has access yet: how to add them, and that nobody can merge until then |
 | T5 | A-3, A-7 | Setup's rule "ask before `gh repo …`" also stops `gh repo view`, which the intent stage itself uses | Ask only for the commands that change something, and allow the reading ones. Check that no other step runs into the plugin's own rules. `gh api` keeps asking |
-| T6 | A-5 | Started from an idea, the session title shows the intent stage only once `intent.md` is written | Show `[intent] new idea` at once (Martin). Only if it takes a few lines |
+| T6 | A-5 | Started from an idea, the session title shows the intent stage only once `intent.md` is written | Show `[intent] new idea` at once (Martin). The same for `[retro]` and `[setup]`. Only if it takes a few lines |
 | T7 | A-7 | False alarm of the guard when an approval is recorded: a `$` in the text that `sed -i` replaces, together with reading the next template from the installed plugin. It can come up at every stage | Look only at the files that `sed -i` changes, not at its text. This command and the other everyday ones at a gate become tests |
 | T8 | A-7 | The review stage put two findings into one question box, although the rule ("one question at a time") is written down twice | A small hook that refuses a box with more than one question. The rule also says why: a question is closed before the next one appears, and a remark keeps it open (Martin) |
+| T9 | A-21, build | False alarm of the guard when a helper copies the project to a scratch folder to try the tests there: a protected folder is among the copied ones, and the target is a variable. The plugin itself asks for such copies | With T7: for `cp` only the target counts, and a variable set in the same command is followed. The message names the path it means (Martin couldn't tell) |
+| T10 | A-21, verify | The guard asks at `git checkout -- .` in verify's own scratch checkout | Verify throws the whole checkout away instead of undoing the change in it. In the user's project it keeps asking |
+| T11 | A-7, A-21, retro | `gh pr create` is refused when it's combined with the push. The skills don't say so, so it happens nearly every time | The skills say it: push, write the text to a file, then `gh pr create` as a command of its own |
+| T12 | A-21, review | `review.md` says "the reviewer ran neither the build nor the tests", which sounds as if nobody had (Martin) | Say where they ran: verify and CI |
+| T13 | A-21, review | One command wrote two files, committed and pushed, and the prompt showed only that command. Martin couldn't tell what he was asked to allow, and a process idea was logged without telling him | What needs a permission is a command of its own, with a sentence before it. A logged process idea is told in one line |
+| T14 | A-21, after the merge | The running app still showed the bug: switching to `main` brought the old files back for a moment, the app restarted with them and missed the pull | Update `main` first, then switch. The last message says that a running app may need a restart |
+| T15 | A-7, by the retro | `sdlc-pr-status` stops waiting when one request to GitHub fails, and can report a network problem as a failed check | Try again, and report network problems as such, with tests |
+| T16 | A-7, A-21, by the retro | Three pushes per item, the last two only docs, each with a Claude review and a wait. This settles what is under "Seen" below | Working solo, the finished `review.md` is pushed together with the approval |
+| T17 | A-7, A-21, by the retro | The Auto-fix question comes with every PR, and the answer was always no | Ask only when the PR stays open or others review it |
+| T18 | retro | The retro read the records of past sessions on the computer and quoted from them in a public repo. The skill doesn't mention them | Ask before reading them, and show what is quoted |
 
 **To check on 0.13.0:** on 0.8.0 the guard also stops a command that only reads the installed plugin and writes to a scratch folder (C-11).
-**Seen, no finding yet:** the checks run three times per PR (opened, `review.md` finished, approval recorded), in A-7 about 7 minutes from the PR to the merge.
+**Seen:** the checks run three times per PR (opened, `review.md` finished, approval recorded), in A-7 about 7 minutes from the PR to the merge.
 
 ## Not tried
 
