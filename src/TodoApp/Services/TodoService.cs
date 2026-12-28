@@ -154,12 +154,12 @@ public class TodoService(IDbContextFactory<TodoDbContext> dbFactory, TimeProvide
         !item.IsCompleted && item.DueDate?.Date < clock.GetLocalNow().Date;
 
     // Real time, not a difference of clock times: the page's timer counts real time, and a day has 23 or 25 hours when
-    // the clocks change (#57).
+    // the clocks change (#57). One reading of the clock: midnight between two readings would skip a day (#68).
     public TimeSpan TimeUntilNextDay()
     {
         var zone = clock.LocalTimeZone;
         var now = clock.GetUtcNow();
-        var midnight = clock.GetLocalNow().Date.AddDays(1);
+        var midnight = TimeZoneInfo.ConvertTime(now, zone).Date.AddDays(1);
         // The largest offset is the earliest instant: the first 00:00 if 00:00 itself happens twice. A 00:00 that doesn't exist
         // gets the offset from before the jump, which lands on the jump itself, the first moment of the new day.
         var offset = zone.IsAmbiguousTime(midnight) ? zone.GetAmbiguousTimeOffsets(midnight).Max() : zone.GetUtcOffset(midnight);
