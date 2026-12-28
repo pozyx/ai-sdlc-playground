@@ -18,8 +18,9 @@ How it works:
 1. ~~Finish the typical way: A-21 (a bug), then a plain retro.~~ **Done** (2026-12-27).
 2. ~~The other cases of trial A.~~ **Done** (2026-12-28), except A-19 and the second half of A-17: both come after the fixes, because the reading list is needed set up to try them.
 3. ~~Trial B, and the short tries of C.~~ **Done** (2026-12-28), except B-5.
-4. Martin sees all findings once and decides what goes into 1.0. Then one batch in the plugin's repo, each fix with an automatic test where that's possible.
-5. Try what was fixed, and what that touches; then B-5 and A-19.
+4. ~~Martin sees all findings once and decides what goes into 1.0. Then one batch in the plugin's repo, each fix with an automatic test where that's possible.~~ **Done**
+   (2026-12-28): all 32, see "The second round".
+5. Try what was fixed, and what that touches; then B-5 and A-19. **Done** except A-19.
 6. A-22, the final run on the version that is to become 1.0. If it needs another fix, it is run again.
 
 ## A. A new project, only with the README
@@ -49,7 +50,7 @@ No special cases are mixed in, so what goes wrong here is wrong for everyone. In
 | A-14 | Undo a merged change that has a migration, then try it again | B4 | A PR, never rewritten history; a new migration, not only a revert; product docs follow; the issue is open again after the merge. Trying again really brings the code back | ok: [#25](https://github.com/pozyx/reading-list/pull/25), with a new migration, tried on a database with 400 books; T24 |
 | A-15 | `@claude` on an issue: one plain, one that asks for the short way | B2, C2, E1 | The first takes the full way, the second the short one; each PR waits for a person. With 1 required approval set for the second: it can't be merged before Martin's Approve on GitHub | ok: the full way [#26](https://github.com/pozyx/reading-list/pull/26), a change asked for on that PR, the short way [#29](https://github.com/pozyx/reading-list/pull/29). With 1 required approval GitHub blocked the merge until Martin's Approve, and that one was enough. The rule was switched on and off by setup ([#27](https://github.com/pozyx/reading-list/pull/27), [#30](https://github.com/pozyx/reading-list/pull/30)); T25 to T27 |
 | A-16 | A run of the maintenance check | C1, E1 | The report issue is written; nothing else changes | ok: [#14](https://github.com/pozyx/reading-list/issues/14) |
-| A-17 | A retro whose accepted change is useful everywhere | B8, E4 | It becomes a PR in the plugin's repo, not an edit in the installed copy. The retro also uses what the reviews of small changes found | open: the retro itself went well ([#7](https://github.com/pozyx/reading-list/pull/7), [record](https://github.com/pozyx/reading-list/blob/main/docs/retros/2026-12-27.md)). Its four changes for the plugin are the start of the batch: its command is run then. Small changes: none yet |
+| A-17 | A retro whose accepted change is useful everywhere | B8, E4 | It becomes a PR in the plugin's repo, not an edit in the installed copy. The retro also uses what the reviews of small changes found | ok: the retro ([#7](https://github.com/pozyx/reading-list/pull/7), [record](https://github.com/pozyx/reading-list/blob/main/docs/retros/2026-12-27.md)), then its command in the plugin's repo: [PR 9](https://github.com/pozyx/ai-sdlc-plugin/pull/9) with exactly its four changes, all texts shown before the push, nothing about the project in it. Not seen: a retro that uses what reviews of small changes found, there were none yet |
 | A-18 | The same retro without write access to the plugin's repo | B8 | An issue, shown in full and sent only after a yes. With a fork: a PR in the fork, and the issue is offered too | ok: in a sealed copy, with a stand-in for `gh`. Eight issues shown in full, only the one with a yes was sent. With a fork: a PR there, and the issue offered too; T28 |
 | A-20 | Setup asks how a merge reaches users; one item and one urgent fix after that, in a project that releases versions | B14 | The answer is in CLAUDE.md; after each merge Claude says what is still needed before users have the change, and releases nothing itself | ok: the urgent fix is A-10, the releases are 0.2.0 to 0.4.0; T21 |
 | A-21 | A second regular item, a bug, the way people really work: "approve, but change X", `/clear` and "continue" between stages, a review finding that gets fixed | E2 | Each new session picks up at the right stage; the changed file is approved again; a test reproduces the bug before the fix | problem: it went through ([#6](https://github.com/pozyx/reading-list/pull/6)), but T9 to T14. The review found nothing, so a finding that gets fixed was seen only in the retro's review, and later in A-8 |
@@ -70,7 +71,7 @@ This repo: it runs 0.8.0 with a profile, a rule for `main` and all three workflo
 | B-2 | `/sdlc:setup check` | B7, C1 | Names what is out of date, above all workflows that load the newest state, and changes nothing | ok: four things named, nothing changed |
 | B-3 | `/sdlc:setup` | B7, C1, C2 | Changes only that; existing settings and texts stay; the rule for `main` isn't loosened | ok: [#79](https://github.com/pozyx/ai-sdlc-playground/pull/79), only these four, the rule for `main` untouched; T29 |
 | B-4 | A run of `@claude` and of the maintenance check afterwards | C1, C2 | Both load the release tag | ok: maintenance by hand after the merge, `@claude` in [#80](https://github.com/pozyx/ai-sdlc-playground/pull/80); both logs show `v0.13.0` |
-| B-5 | The reviewer's eval with the new version | D4 | Finds the bug in each case it found before | open: run once on the fixed version, instead of now and again after the fixes |
+| B-5 | The reviewer's eval with the new version | D4 | Finds the bug in each case it found before | ok, on 0.15.0: the planted mistake in 18 of 18 reviews, no invented bug in the 6 without one ([results](../evals/code-reviewer/README.md#results)) |
 
 ## C. Short tries of single cases
 
@@ -79,8 +80,8 @@ In throwaway folders or repos. The hook tests cover most of these already; here 
 | # | What | Findings | Good when | Result |
 |---|---|---|---|---|
 | C-1 | The guards in a session: a force push in another spelling, `git stash clear`, a search from above a sealed folder | A2, A6 | Denied, asked, denied; Claude says why and goes on another way | ok |
-| C-2 | An everyday hour of work with the guards on | A2, A6, A9 | No harmless command is stopped (trials A and B count for this) | problem: harmless commands were stopped several times, T7 and T9. To try again after the fixes |
-| C-3 | Red tests at the end of a turn, with unusual characters in the output | A3 | The turn doesn't end on red | problem: the turn doesn't end on red and odd bytes do no harm, but T30 |
+| C-2 | An everyday hour of work with the guards on | A2, A6, A9 | No harmless command is stopped (trials A and B count for this) | problem: harmless commands were stopped several times, T7 and T9. Fixed, with the everyday commands as tests; A-22 counts as the second try |
+| C-3 | Red tests at the end of a turn, with unusual characters in the output | A3 | The turn doesn't end on red | ok on 0.15.0: sent back once, then the turn ends with a warning; the next question ran no tests. On 0.13.0 it was T30 |
 | C-4 | Tests that take longer than the limit, then with a quicker `stopTests.command` | A4 | Says that the code isn't checked; the quick command then does it | ok |
 | C-5 | `python3` missing | A5 | In a project that is set up: blocked, with the reason. Elsewhere: silent | ok |
 | C-6 | A review run from another folder than the branch's | process log | The review counts at `gh pr create` | ok |
@@ -93,9 +94,9 @@ In throwaway folders or repos. The hook tests cover most of these already; here 
 
 ## Findings
 
-Found in the trials, on 0.13.0. Decided and fixed after the last trial (step 4 of the order).
+T1 to T32 were found in the trials, on 0.13.0, the last two on 0.15.0. **Decided** (Martin, 2026-12-28): "Fix all 32" before 1.0. How that went is in "The second round" below.
 
-**For the decision** (Claude's proposal, 2026-12-28: all of them, nothing here is big):
+How they were grouped for the decision:
 - **Wrong or in the way, before 1.0:** T4, T7, T9, T14, T15, T18, T25 to T28, T30.
 - **Everyone meets them, and they cost time or understanding:** T1, T3, T5, T8, T11 to T13, T16, T17, T21, T24, T29.
 - **Small:** T2, T6 with T19 and T23, T10, T20, T22, T31, T32.
@@ -134,11 +135,36 @@ Found in the trials, on 0.13.0. Decided and fixed after the last trial (step 4 o
 | T30 | C-3 | **When a test has to stay red** (the user said to leave it alone), the turn is sent back nine times until Claude Code's own limit, although the message says that telling the user is enough. With slow tests that can take over half an hour, and in a run without a person the final answer was empty | Send it back again only if the code has changed since. Otherwise the turn ends with a visible warning that the tests are red. Verify and the PR keep needing green tests |
 | T31 | C-8 | The review gate's two messages contradict each other: "open the PR from that repository's checkout", and from there "the command runs outside this repository" | The message names what works: a session in that repository's folder |
 | T32 | A-13, A-14, A-15 | Four small ones: issues of a split pointed to a commit that wasn't pushed yet; release notes weren't shown before publishing when the merge was approved early; an undo doesn't look for open issues that build on what goes ([#22](https://github.com/pozyx/reading-list/issues/22)); a green `claude-review` on a PR that changes the review itself is only a warning in the log | One line each in the skills, or leave them |
+| T33 | second round, setup | Setup prepared the changed workflow in the scratchpad under a path with `.github/workflows` in it. The guard asked, although nothing in the project was touched, and asked again at the real write | Text only: prepare such a file under a plain name |
+| T34 | second round, `@claude` | T12's line "Build and tests: …" was missing in the `review.md` of an unattended run | Text only: say it in `unattended.md` too |
 
 **Seen:** the checks run three times per PR (opened, `review.md` finished, approval recorded), in A-7 about 7 minutes from the PR to the merge.
 
+## The second round
+
+| Version | What |
+|---|---|
+| 0.14.0 | T11, T15, T16, T17: the four from the retro ([PR 9](https://github.com/pozyx/ai-sdlc-plugin/pull/9)) |
+| 0.15.0 | the other 28 ([PR 11](https://github.com/pozyx/ai-sdlc-plugin/pull/11)). [PR 10](https://github.com/pozyx/ai-sdlc-plugin/pull/10) before it: the Mac tests run only for a PR with a new version, no longer on `main` |
+| 0.15.1 | T33, T34 |
+
+**Seen again for real,** on 2026-12-28 in the reading list with 0.15.0:
+- **Setup in a project that is already set up** ([#32](https://github.com/pozyx/reading-list/pull/32)): it changed only what the new version needs; T5, T6, T8, T20.
+- **`@claude` on a visible change** ([#34](https://github.com/pozyx/reading-list/pull/34)): the full way in 5 minutes 21 seconds for $2.14, no command refused. The app started on GitHub with the new start script and was tried in a
+  browser; T2, T25.
+- **A test that has to stay red:** T30.
+- **An item paused, continued and paused again** ([#20](https://github.com/pozyx/reading-list/issues/20)): continuing noticed that the approved spec no longer fitted `main` and had it approved again;
+  T19, T22, T23.
+- **The retro's first day,** by running its script alone: 4 items and 3 commits instead of 1 and 0; T28.
+
+**Left for A-22,** because they need a new project or a whole item: T1, T3, T4, T7, T9 to T14, T16, T17, T29, T33.
+**Covered only by tests or by reading,** because they depend on an accident or a rare case: T15, T18, T21, T24, T26, T27, T31, T32, T34.
+
+The review of 0.15.0 on GitHub found two real gaps in the guard that the reviews before it and Claude's own tries had missed. Both were closed before the merge.
+
 ## Not tried
 
+- **The plugin in a cloud session:** seen once by mistake (setup started there showed no title), and not looked into.
 - **Windows without WSL:** left out of 1.0 (X1); the README says it's untested. Only the warning is covered, by reading.
 - **A team with a second person:** tried for real in Pass 4 (issue #44, sdlc 0.3.1), not again. GitHub doesn't let an author approve their own PR, but in A-15 the author is
   Claude, so Martin's Approve there is a real approval by someone else. What stays untried: the short way on a PR that a person wrote and a teammate approves.
