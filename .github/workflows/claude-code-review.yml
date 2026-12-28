@@ -10,14 +10,14 @@ on:
     #   - "src/**/*.js"
     #   - "src/**/*.jsx"
 
-# Only the latest push to a PR gets reviewed: a newer push cancels the older run (saves Pro usage).
+# Only the latest push to a PR gets reviewed: a newer push cancels the older run (saves usage).
 concurrency:
   group: claude-review-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   claude-review:
-    # Skip draft PRs (saves Pro usage). The review runs when the PR is marked "ready for review".
+    # Skip draft PRs (saves usage). The review runs when the PR is marked "ready for review".
     if: github.event.pull_request.draft == false
 
     runs-on: ubuntu-latest
