@@ -34,3 +34,7 @@ Keep logic out of `.razor` files so it stays testable.
 - `src/TodoApp/Models/`: entities. `src/TodoApp/Program.cs`: DI and startup.
 - `tests/TodoApp.Tests/`: xUnit service tests and bUnit page tests.
 - `docs/work/<issue#>-<slug>/`: each work item's intent, spec, plan, verify and review.
+
+## Releases
+
+Nobody uses the app yet: a merge to `main` is the end of the work, and nothing is released or deployed.

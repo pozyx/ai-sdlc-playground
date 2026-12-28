@@ -28,6 +28,11 @@ jobs:
       - name: Restore
         run: dotnet restore
 
+      # A fixed release: the plugin runs here with this job's tokens, so a newer one comes in only when someone changes this line.
+      # Outside the working folder, where a PR's own files can't take its place.
+      - name: Get the sdlc plugin
+        run: git clone --quiet --depth 1 --branch 'v0.13.0' 'https://github.com/pozyx/ai-sdlc-plugin.git' "$RUNNER_TEMP/sdlc-plugin"
+
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
         env:
@@ -38,7 +43,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The job's own token, with the permissions above. Without this line it would be the Claude app's, which can write code.
           github_token: ${{ github.token }}
-          plugin_marketplaces: 'https://github.com/pozyx/ai-sdlc-plugin.git'
+          plugin_marketplaces: '${{ runner.temp }}/sdlc-plugin'
           plugins: 'sdlc@ai-sdlc'
           prompt: '/sdlc:maintenance publish packages todos tests'
           claude_args: >-
