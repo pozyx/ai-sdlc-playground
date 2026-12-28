@@ -76,4 +76,33 @@ public class NextDayDstTests
 
         Assert.Equal(TimeSpan.FromMinutes(expectedMinutes), delay);
     }
+
+    // #68: every reading of this clock is a little later than the one before, so midnight can fall between two of them.
+    private sealed class TickingClock(DateTimeOffset start, TimeSpan tick, TimeZoneInfo zone) : TimeProvider
+    {
+        private DateTimeOffset next = start;
+
+        public override DateTimeOffset GetUtcNow()
+        {
+            var now = next;
+            next += tick;
+            return now.ToUniversalTime();
+        }
+
+        public override TimeZoneInfo LocalTimeZone => zone;
+    }
+
+    // #68: midnight falls between two readings of the clock. The wait must come from one reading: the midnight that is
+    // a moment away, not the one a day later.
+    [Fact]
+    public void TimeUntilNextDay_MidnightBetweenTwoReadings_WaitsForTheNearOne()
+    {
+        var justBefore = new DateTimeOffset(2026, 6, 10, 23, 59, 59, TimeSpan.FromHours(2)).AddMilliseconds(999);
+        var clock = new TickingClock(justBefore, TimeSpan.FromMilliseconds(2), Prague);
+        var service = new TodoService(null!, clock, new TodoChanges());
+
+        var delay = service.TimeUntilNextDay();
+
+        Assert.Equal(TimeSpan.FromMilliseconds(1), delay);
+    }
 }
