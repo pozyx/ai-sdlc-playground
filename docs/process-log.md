@@ -16,3 +16,4 @@ Format: `- <date>: <what happened or the idea> (<where: issue, PR, file>)`
 - 2026-12-24: false alarm of `guard_bash.py`: a command that copies *from* `~/.claude/plugins/data/` to a scratch folder, among other commands, was denied as a write into
   an installed plugin. That folder holds a plugin's data, not its installed copy.
 - 2026-12-24: the phase takes any branch with a number in its name for a work item: `step-3-done` was shown as `[verify] #3 due-dates` (`hooks/phase.py`).
+- 2026-12-29: `/sdlc:setup` step 4 replaces the ask rule `Bash(gh repo *)` with ten named commands but misses the alias `gh repo new` (= `gh repo create`), which then matches no rule; add `Bash(gh repo new *)` to the plugin's list.
