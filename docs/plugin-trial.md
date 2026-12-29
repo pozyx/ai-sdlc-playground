@@ -150,10 +150,12 @@ How they were grouped for the decision:
 | 0.15.0 | the other 28 ([PR 11](https://github.com/pozyx/ai-sdlc-plugin/pull/11)). [PR 10](https://github.com/pozyx/ai-sdlc-plugin/pull/10) before it: the Mac tests run only for a PR with a new version, no longer on `main` |
 | 0.15.1 | T33, T34 ([PR 12](https://github.com/pozyx/ai-sdlc-plugin/pull/12)) |
 | 1.0.0 | T35, and the public texts read once more as a newcomer ([PR 13](https://github.com/pozyx/ai-sdlc-plugin/pull/13)). Released on 2026-12-29 |
+| 1.0.1 | The rules that setup writes ask before `gh repo new` too, another name for `gh repo create` ([PR 14](https://github.com/pozyx/ai-sdlc-plugin/pull/14)). Found when this repo was set up with 1.0.0 |
 
 **The Mac test held up 1.0.0, rightly:** it failed twice, each time on the same test. Two groups of tests run at the same time and used the same session name, so one overwrote the other's title now and then.
 The mistake was in the tests, not in the plugin; with names of their own they pass.
-**After the release** 1.0.0 was installed from GitHub into an empty Claude Code setup: version and files are right, and its guards refuse or ask as they should. **Not tried:** a whole `/sdlc:setup remove` with
+**After the release** 1.0.0 was installed from GitHub into an empty Claude Code setup: version and files are right, and its guards refuse or ask as they should.
+This repo was brought from 0.13.0 to 1.0.0 with `/sdlc:setup` ([#83](https://github.com/pozyx/ai-sdlc-playground/pull/83)). **Not tried:** a whole `/sdlc:setup remove` with
 the new line for T35, only the command itself; the removal before it was A-19.
 
 **Seen again for real,** on 2026-12-28 in the reading list with 0.15.0:
@@ -172,11 +174,6 @@ The review of 0.15.0 on GitHub found two real gaps in the guard that the reviews
 
 **After the trials** (Martin, 2026-12-29): both trial projects, `reading-list` and `packing-list`, got a note in their README that they are test projects, and were archived on GitHub.
 They stay public and readable, so the links here still work.
-
-## Known gap
-
-Seen after the release of 1.0.0: in an installed copy, the guard doesn't ask before two rare spellings of a command that changes the plugin's own programs (`find … -exec chmod`, `cp --target-directory=`). In the
-plugin's repository it does. It was the same in 0.15.1, and the README says that the guards don't know every spelling. Claude suggests leaving it; Martin decides whether it gets a 1.0.1.
 
 ## Not tried
 
