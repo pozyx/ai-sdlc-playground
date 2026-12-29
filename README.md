@@ -7,7 +7,7 @@ It is where the [AI SDLC plugin](https://github.com/pozyx/ai-sdlc-plugin) grew, 
 
 ## See the process at work
 
-Every piece of work has a folder in [`docs/work/`](docs/work/), with one file for each stage. A good one to start with is [the due dates](docs/work/3-due-dates/):
+Every regular piece of work has a folder in [`docs/work/`](docs/work/), with one file for each stage. Small changes have only their pull request. A good one to start with is [the due dates](docs/work/3-due-dates/):
 
 | File | What it holds |
 |---|---|
@@ -48,7 +48,7 @@ dotnet test
 |---|---|
 | `src/TodoApp` | The app: a Blazor Web App (server interactivity) with EF Core and SQLite |
 | `tests/TodoApp.Tests` | xUnit tests of the service, and bUnit tests that render the page, all with an in-memory SQLite database |
-| `docs/work/` | One folder for each piece of work |
+| `docs/work/` | One folder for each regular piece of work |
 | `docs/features.md`, `docs/user-guide.md` | What the app does now, and how to use it |
 | `docs/retros/`, `docs/process-log.md` | How the process was improved, and open ideas for it |
 | `docs/plugin-trial.md` | How the plugin was tried out before 1.0, and what was found |

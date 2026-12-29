@@ -95,7 +95,7 @@ In throwaway folders or repos. The hook tests cover most of these already; here 
 
 ## Findings
 
-T1 to T32 were found in the trials, on 0.13.0, the last two on 0.15.0. **Decided** (Martin, 2026-12-28): "Fix all 32" before 1.0. How that went is in "The second round" below.
+T1 to T32 were found in the trials on 0.13.0, T33 to T35 in the second round on 0.15.0. **Decided** (Martin, 2026-12-28): "Fix all 32" before 1.0. How that went is in "The second round" below.
 
 How they were grouped for the decision:
 - **Wrong or in the way, before 1.0:** T4, T7, T9, T14, T15, T18, T25 to T28, T30.
@@ -173,10 +173,12 @@ The review of 0.15.0 on GitHub found two real gaps in the guard that the reviews
 **After the trials** (Martin, 2026-12-29): both trial projects, `reading-list` and `packing-list`, got a note in their README that they are test projects, and were archived on GitHub.
 They stay public and readable, so the links here still work.
 
-## Not tried
+## Known gap
 
-- **A gap in an installed copy, seen after the release:** the guard asks before a command changes the plugin's own programs, but not for two rare spellings (`find … -exec chmod`, `cp --target-directory=`). In the
-  plugin's repository it does. Its README says that the guards don't know every spelling.
+Seen after the release of 1.0.0: in an installed copy, the guard doesn't ask before two rare spellings of a command that changes the plugin's own programs (`find … -exec chmod`, `cp --target-directory=`). In the
+plugin's repository it does. It was the same in 0.15.1, and the README says that the guards don't know every spelling. Claude suggests leaving it; Martin decides whether it gets a 1.0.1.
+
+## Not tried
 
 - **The plugin in a cloud session:** seen once by mistake (setup started there showed no title), and not looked into.
 - **Windows without WSL:** left out of 1.0 (X1); the README says it's untested. Only the warning is covered, by reading.
