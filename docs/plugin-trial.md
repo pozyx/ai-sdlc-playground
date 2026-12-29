@@ -149,7 +149,12 @@ How they were grouped for the decision:
 | 0.14.0 | T11, T15, T16, T17: the four from the retro ([PR 9](https://github.com/pozyx/ai-sdlc-plugin/pull/9)) |
 | 0.15.0 | the other 28 ([PR 11](https://github.com/pozyx/ai-sdlc-plugin/pull/11)). [PR 10](https://github.com/pozyx/ai-sdlc-plugin/pull/10) before it: the Mac tests run only for a PR with a new version, no longer on `main` |
 | 0.15.1 | T33, T34 ([PR 12](https://github.com/pozyx/ai-sdlc-plugin/pull/12)) |
-| 1.0.0 | T35 |
+| 1.0.0 | T35, and the public texts read once more as a newcomer ([PR 13](https://github.com/pozyx/ai-sdlc-plugin/pull/13)). Released on 2026-12-29 |
+
+**The Mac test held up 1.0.0, rightly:** it failed twice, each time on the same test. Two groups of tests run at the same time and used the same session name, so one overwrote the other's title now and then.
+The mistake was in the tests, not in the plugin; with names of their own they pass.
+**After the release** 1.0.0 was installed from GitHub into an empty Claude Code setup: version and files are right, and its guards refuse or ask as they should. **Not tried:** a whole `/sdlc:setup remove` with
+the new line for T35, only the command itself; the removal before it was A-19.
 
 **Seen again for real,** on 2026-12-28 in the reading list with 0.15.0:
 - **Setup in a project that is already set up** ([#32](https://github.com/pozyx/reading-list/pull/32)): it changed only what the new version needs; T5, T6, T8, T20.
@@ -169,6 +174,9 @@ The review of 0.15.0 on GitHub found two real gaps in the guard that the reviews
 They stay public and readable, so the links here still work.
 
 ## Not tried
+
+- **A gap in an installed copy, seen after the release:** the guard asks before a command changes the plugin's own programs, but not for two rare spellings (`find … -exec chmod`, `cp --target-directory=`). In the
+  plugin's repository it does. Its README says that the guards don't know every spelling.
 
 - **The plugin in a cloud session:** seen once by mistake (setup started there showed no title), and not looked into.
 - **Windows without WSL:** left out of 1.0 (X1); the README says it's untested. Only the warning is covered, by reading.
