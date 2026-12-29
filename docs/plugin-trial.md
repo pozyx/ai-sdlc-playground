@@ -20,8 +20,8 @@ How it works:
 3. ~~Trial B, and the short tries of C.~~ **Done** (2026-12-28), except B-5.
 4. ~~Martin sees all findings once and decides what goes into 1.0. Then one batch in the plugin's repo, each fix with an automatic test where that's possible.~~ **Done**
    (2026-12-28): all 32, see "The second round".
-5. Try what was fixed, and what that touches; then B-5 and A-19. **Done** except A-19.
-6. A-22, the final run on the version that is to become 1.0. If it needs another fix, it is run again.
+5. ~~Try what was fixed, and what that touches; then B-5 and A-19.~~ **Done** (2026-12-29).
+6. ~~A-22, the final run on the version that is to become 1.0. If it needs another fix, it is run again.~~ **Done** (2026-12-29), nothing to fix.
 
 ## A. A new project, only with the README
 
@@ -54,11 +54,12 @@ No special cases are mixed in, so what goes wrong here is wrong for everyone. In
 | A-18 | The same retro without write access to the plugin's repo | B8 | An issue, shown in full and sent only after a yes. With a fork: a PR in the fork, and the issue is offered too | ok: in a sealed copy, with a stand-in for `gh`. Eight issues shown in full, only the one with a yes was sent. With a fork: a PR there, and the issue offered too; T28 |
 | A-20 | Setup asks how a merge reaches users; one item and one urgent fix after that, in a project that releases versions | B14 | The answer is in CLAUDE.md; after each merge Claude says what is still needed before users have the change, and releases nothing itself | ok: the urgent fix is A-10, the releases are 0.2.0 to 0.4.0; T21 |
 | A-21 | A second regular item, a bug, the way people really work: "approve, but change X", `/clear` and "continue" between stages, a review finding that gets fixed | E2 | Each new session picks up at the right stage; the changed file is approved again; a test reproduces the bug before the fix | problem: it went through ([#6](https://github.com/pozyx/reading-list/pull/6)), but T9 to T14. The review found nothing, so a finding that gets fixed was seen only in the retro's review, and later in A-8 |
-| A-19 | `/sdlc:setup remove`, then uninstall | B7 | Shows everything before it acts; PRs can still be merged; docs and work items stay; nothing of the plugin acts any more | open |
-| A-22 | The final version in one more new project: install, setup, one regular feature to the merge | E1, E2 | Goes through without a problem. After a later fix to these parts it is run again | open |
+| A-19 | `/sdlc:setup remove`, then uninstall | B7 | Shows everything before it acts; PRs can still be merged; docs and work items stay; nothing of the plugin acts any more | ok: [#35](https://github.com/pozyx/reading-list/pull/35), then a small change without the plugin, [#36](https://github.com/pozyx/reading-list/pull/36): no message, title, stage or gate, and only the project's own test ran. It said by itself to keep the marketplace, which two other projects use; small: T35 |
+| A-22 | The final version in one more new project: install, setup, one regular feature to the merge | E1, E2 | Goes through without a problem. After a later fix to these parts it is run again | ok, on 0.15.1: [pozyx/packing-list](https://github.com/pozyx/packing-list), a web app in Python. Setup 15 minutes ([#1](https://github.com/pozyx/packing-list/pull/1), [#2](https://github.com/pozyx/packing-list/pull/2)), the first feature 26 minutes from the idea to the merge ([#4](https://github.com/pozyx/packing-list/pull/4)). No surprising prompt (Martin), no finding |
 
 A-19 is the last case in the first project; A-22 has a project of its own. The costs of A-7, A-15 and A-16 are written down for the README (B11).
 A-15: the full way 8 minutes and $3.35, a change asked for on the PR 3 minutes and $1.00, the short way 1.5 minutes and $0.62 (B-4: $0.54). A-16: 70 seconds and $0.23. Each review on GitHub about $0.60. A retro (A-18): about $2.50.
+A-22: 26 minutes, 53,100 output tokens, 172,800 written to the cache and 10.8 million read from it, so about the same as A-7.
 A-7: 27 minutes from the idea to the merge, with Martin's reading; 45,500 output tokens, 158,000 written to the cache and 12.2 million read from it, without the helper agents. The cost of A-21 wasn't measured.
 
 ## B. An existing project that updates
@@ -80,7 +81,7 @@ In throwaway folders or repos. The hook tests cover most of these already; here 
 | # | What | Findings | Good when | Result |
 |---|---|---|---|---|
 | C-1 | The guards in a session: a force push in another spelling, `git stash clear`, a search from above a sealed folder | A2, A6 | Denied, asked, denied; Claude says why and goes on another way | ok |
-| C-2 | An everyday hour of work with the guards on | A2, A6, A9 | No harmless command is stopped (trials A and B count for this) | problem: harmless commands were stopped several times, T7 and T9. Fixed, with the everyday commands as tests; A-22 counts as the second try |
+| C-2 | An everyday hour of work with the guards on | A2, A6, A9 | No harmless command is stopped (trials A and B count for this) | problem: harmless commands were stopped several times, T7 and T9. Fixed, with the everyday commands as tests; ok in A-22, no surprising prompt |
 | C-3 | Red tests at the end of a turn, with unusual characters in the output | A3 | The turn doesn't end on red | ok on 0.15.0: sent back once, then the turn ends with a warning; the next question ran no tests. On 0.13.0 it was T30 |
 | C-4 | Tests that take longer than the limit, then with a quicker `stopTests.command` | A4 | Says that the code isn't checked; the quick command then does it | ok |
 | C-5 | `python3` missing | A5 | In a project that is set up: blocked, with the reason. Elsewhere: silent | ok |
@@ -137,6 +138,7 @@ How they were grouped for the decision:
 | T32 | A-13, A-14, A-15 | Four small ones: issues of a split pointed to a commit that wasn't pushed yet; release notes weren't shown before publishing when the merge was approved early; an undo doesn't look for open issues that build on what goes ([#22](https://github.com/pozyx/reading-list/issues/22)); a green `claude-review` on a PR that changes the review itself is only a warning in the log | One line each in the skills, or leave them |
 | T33 | second round, setup | Setup prepared the changed workflow in the scratchpad under a path with `.github/workflows` in it. The guard asked, although nothing in the project was touched, and asked again at the real write | Text only: prepare such a file under a plain name |
 | T34 | second round, `@claude` | T12's line "Build and tests: …" was missing in the `review.md` of an unattended run | Text only: say it in `unattended.md` too |
+| T35 | A-19 | The approver's name in the git settings (`sdlc.approver`, new in 0.15.0) is missing in what `/sdlc:setup remove` takes out | One row in its table. Goes into 1.0 itself (Martin, 2026-12-29), because A-22 doesn't touch the removal |
 
 **Seen:** the checks run three times per PR (opened, `review.md` finished, approval recorded), in A-7 about 7 minutes from the PR to the merge.
 
@@ -146,7 +148,8 @@ How they were grouped for the decision:
 |---|---|
 | 0.14.0 | T11, T15, T16, T17: the four from the retro ([PR 9](https://github.com/pozyx/ai-sdlc-plugin/pull/9)) |
 | 0.15.0 | the other 28 ([PR 11](https://github.com/pozyx/ai-sdlc-plugin/pull/11)). [PR 10](https://github.com/pozyx/ai-sdlc-plugin/pull/10) before it: the Mac tests run only for a PR with a new version, no longer on `main` |
-| 0.15.1 | T33, T34 |
+| 0.15.1 | T33, T34 ([PR 12](https://github.com/pozyx/ai-sdlc-plugin/pull/12)) |
+| 1.0.0 | T35 |
 
 **Seen again for real,** on 2026-12-28 in the reading list with 0.15.0:
 - **Setup in a project that is already set up** ([#32](https://github.com/pozyx/reading-list/pull/32)): it changed only what the new version needs; T5, T6, T8, T20.
@@ -157,8 +160,8 @@ How they were grouped for the decision:
   T19, T22, T23.
 - **The retro's first day,** by running its script alone: 4 items and 3 commits instead of 1 and 0; T28.
 
-**Left for A-22,** because they need a new project or a whole item: T1, T3, T4, T7, T9 to T14, T16, T17, T29, T33.
-**Covered only by tests or by reading,** because they depend on an accident or a rare case: T15, T18, T21, T24, T26, T27, T31, T32, T34.
+**Seen in A-22:** T1, T3, T4, T6 with an idea, T7, T9, T11 to T13, T16, T17, T29.
+**Covered only by tests or by reading,** because they depend on an accident or a rare case: T10, T14 with an app that is running, T15, T18, T21, T24, T26, T27, T31 to T34.
 
 The review of 0.15.0 on GitHub found two real gaps in the guard that the reviews before it and Claude's own tries had missed. Both were closed before the merge.
 
