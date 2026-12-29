@@ -29,6 +29,9 @@
       "Bash(gh pr view *)",
       "Bash(gh pr list *)",
       "Bash(gh pr checks *)",
+      "Bash(gh repo view *)",
+      "Bash(gh repo list *)",
+      "Bash(gh run rerun --job *)",
       "Bash(sdlc-pr-status *)",
       "Bash(sdlc-retro-gather)",
       "Bash(sdlc-retro-gather *)"
@@ -36,7 +39,16 @@
     "ask": [
       "Bash(git push *)",
       "Bash(gh pr merge *)",
-      "Bash(gh repo *)",
+      "Bash(gh repo create *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh repo edit *)",
+      "Bash(gh repo rename *)",
+      "Bash(gh repo archive *)",
+      "Bash(gh repo unarchive *)",
+      "Bash(gh repo fork *)",
+      "Bash(gh repo sync *)",
+      "Bash(gh repo deploy-key *)",
+      "Bash(gh repo autolink *)",
       "Bash(gh api *)"
     ],
     "deny": [
