@@ -165,6 +165,9 @@ How they were grouped for the decision:
 
 The review of 0.15.0 on GitHub found two real gaps in the guard that the reviews before it and Claude's own tries had missed. Both were closed before the merge.
 
+**After the trials** (Martin, 2026-12-29): both trial projects, `reading-list` and `packing-list`, got a note in their README that they are test projects, and were archived on GitHub.
+They stay public and readable, so the links here still work.
+
 ## Not tried
 
 - **The plugin in a cloud session:** seen once by mistake (setup started there showed no title), and not looked into.
