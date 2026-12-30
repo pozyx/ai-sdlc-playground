@@ -396,7 +396,7 @@ Each step is discussed in detail when it starts. What is marked *proposal* is Cl
 | 4 | **Done** (2026-12-26). **Fix the findings** there, in a session opened in that repo; it starts with `/sdlc:setup`, the first real run of setup in a new GitHub project: nothing personal or tied to a technology, the retro's two paths, the full README | Every finding is fixed, or dropped with Martin's yes. Six PRs in the plugin's repo (0.9.0 to 0.13.0), the last one is B14 in [completeness-check.md](completeness-check.md) |
 | 5 | **Done** (2026-12-29). **Trials:** every addition and change since the completeness check is tried for real (Martin, 2026-12-24), by the list in [plugin-trial.md](plugin-trial.md): a new project in another technology as an external user, only with the README; this repo as a user who updates; short tries of single cases | No line of the list is open, and the rule above says stop |
 | 6 | **Done** (2026-12-29, [v1.0.0](https://github.com/pozyx/ai-sdlc-plugin/releases/tag/v1.0.0)). **Release 1.0** | A tagged release anyone can install |
-| 7 | **Blog post** (Pass 6 below) | Published |
+| 7 | **Done** (2026-12-30, [the article](https://martinpozor.substack.com/p/from-idea-to-merge)). **Blog post** (Pass 6 below) | Published |
 
 The repo comes before the fixes and the trial, so that what is tried is what people will install.
 
