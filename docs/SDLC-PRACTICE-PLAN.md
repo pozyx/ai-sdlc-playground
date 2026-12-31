@@ -396,7 +396,7 @@ Each step is discussed in detail when it starts. What is marked *proposal* is Cl
 | 4 | **Done** (2026-12-26). **Fix the findings** there, in a session opened in that repo; it starts with `/sdlc:setup`, the first real run of setup in a new GitHub project: nothing personal or tied to a technology, the retro's two paths, the full README | Every finding is fixed, or dropped with Martin's yes. Six PRs in the plugin's repo (0.9.0 to 0.13.0), the last one is B14 in [completeness-check.md](completeness-check.md) |
 | 5 | **Done** (2026-12-29). **Trials:** every addition and change since the completeness check is tried for real (Martin, 2026-12-24), by the list in [plugin-trial.md](plugin-trial.md): a new project in another technology as an external user, only with the README; this repo as a user who updates; short tries of single cases | No line of the list is open, and the rule above says stop |
 | 6 | **Done** (2026-12-29, [v1.0.0](https://github.com/pozyx/ai-sdlc-plugin/releases/tag/v1.0.0)). **Release 1.0** | A tagged release anyone can install |
-| 7 | **Done** (2026-12-30, [the article](https://martinpozor.substack.com/p/from-idea-to-merge)). **Blog post** (Pass 6 below) | Published. Pass 6's look at the planted bugs is still open |
+| 7 | **Done** (2026-12-30, [the article](https://martinpozor.substack.com/p/from-idea-to-merge)). **Blog post** (Pass 6 below) | Published. All steps are done, and the course is finished (2026-12-31) |
 
 The repo comes before the fixes and the trial, so that what is tried is what people will install.
 
@@ -432,7 +432,8 @@ The repo comes before the fixes and the trial, so that what is tried is what peo
 5. ~~Where the blog post is published?~~ **Decided** (Martin, 2026-12-30): on Substack, [martinpozor.substack.com](https://martinpozor.substack.com). It links to this repo and to the plugin's.
 
 ### Pass 6: the blog post (was: learning material; changed by Martin, 2026-12-24)
-- Open `docs/.answers/planted-bugs.md`. Did everything get found?
+- Open `docs/.answers/planted-bugs.md`. Did everything get found? **Yes** (Martin opened it on 2026-12-31): it lists B1, B2 and B3, and all three are found and
+  fixed, #1 (PR #17), #2 (PR #24) and, before its merge, #3 (PR #12). B4 is not in it: the known mistakes in `evals/code-reviewer/` took over its role.
 - **Where to publish** is decided first, then the outline, then the text. What it should be: "What Martin wants from the blog post" above.
 - The journal, the retro records and the work items are its raw material, not its subject. No interview and no `pass-5.md` before it (Martin, 2026-12-24).
 - Dropped: the walkthrough in `docs/guide/`, `equivalents.md`, the slides, and redesigning the passes as a course. This repo's README is adapted
