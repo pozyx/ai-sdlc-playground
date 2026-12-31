@@ -396,7 +396,7 @@ Each step is discussed in detail when it starts. What is marked *proposal* is Cl
 | 4 | **Done** (2026-12-26). **Fix the findings** there, in a session opened in that repo; it starts with `/sdlc:setup`, the first real run of setup in a new GitHub project: nothing personal or tied to a technology, the retro's two paths, the full README | Every finding is fixed, or dropped with Martin's yes. Six PRs in the plugin's repo (0.9.0 to 0.13.0), the last one is B14 in [completeness-check.md](completeness-check.md) |
 | 5 | **Done** (2026-12-29). **Trials:** every addition and change since the completeness check is tried for real (Martin, 2026-12-24), by the list in [plugin-trial.md](plugin-trial.md): a new project in another technology as an external user, only with the README; this repo as a user who updates; short tries of single cases | No line of the list is open, and the rule above says stop |
 | 6 | **Done** (2026-12-29, [v1.0.0](https://github.com/pozyx/ai-sdlc-plugin/releases/tag/v1.0.0)). **Release 1.0** | A tagged release anyone can install |
-| 7 | **Blog post** (Pass 6 below) | Published |
+| 7 | **Done** (2026-12-30, [the article](https://martinpozor.substack.com/p/from-idea-to-merge)). **Blog post** (Pass 6 below) | Published. Pass 6's look at the planted bugs is still open |
 
 The repo comes before the fixes and the trial, so that what is tried is what people will install.
 
@@ -411,7 +411,7 @@ The repo comes before the fixes and the trial, so that what is tried is what peo
 - *Missing:* a licence. Without one, others have no clear right to use or change it.
 - *Not in the plugin's folder:* the reviewer eval (`evals/code-reviewer/`) runs on the to-do app's code, so moving it needs thought.
 
-**Decisions** (step 1 is done, 2026-12-24; 5 is open until its step)
+**Decisions** (step 1 is done, 2026-12-24)
 1. ~~What becomes of this repo?~~ **Decided** (Martin, 2026-12-24): it stays as the plugin's playground, with the to-do app, work items and journal, and installs the
    plugin from its new repo, with no second copy here. On condition that there's a clear way for improvements to flow back (2). Whether the blog post links to it: decided later.
 2. ~~How does a retro in another project reach the plugin's repo?~~ **Decided** (Martin, 2026-12-24). The retro sorts each accepted change: only for this project (stays in its
@@ -429,7 +429,7 @@ The repo comes before the fixes and the trial, so that what is tried is what peo
 4. ~~Anthropic's plugin directory?~~ **Decided** (Martin, 2026-12-24): 1.0 is released through GitHub only. The directory would mean moving the three `bin/` scripts, which claude.ai
    refuses, and a review of unknown length, for a catalogue whose chat users get little from the hooks. Submitting later stays possible. What helps everyone is done anyway:
    licence, icon, and a README that says what the plugin runs and contacts.
-5. Where the blog post is published.
+5. ~~Where the blog post is published?~~ **Decided** (Martin, 2026-12-30): on Substack, [martinpozor.substack.com](https://martinpozor.substack.com). It links to this repo and to the plugin's.
 
 ### Pass 6: the blog post (was: learning material; changed by Martin, 2026-12-24)
 - Open `docs/.answers/planted-bugs.md`. Did everything get found?

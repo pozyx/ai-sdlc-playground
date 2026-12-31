@@ -5,6 +5,8 @@ It is where the [AI SDLC plugin](https://github.com/pozyx/ai-sdlc-plugin) grew, 
 
 **Want to use the process in your own project?** Go to the [plugin](https://github.com/pozyx/ai-sdlc-plugin): its README says what it does and how to install it.
 
+**Want the story behind it?** Read [From Idea to Merge: A Practical SDLC with Claude Code and GitHub](https://martinpozor.substack.com/p/from-idea-to-merge). It follows one feature of this app, the CSV export, through every stage.
+
 ## See the process at work
 
 Every regular piece of work has a folder in [`docs/work/`](docs/work/), with one file for each stage. Small changes have only their pull request. A good one to start with is [the due dates](docs/work/3-due-dates/):
